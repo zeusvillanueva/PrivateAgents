@@ -17,7 +17,7 @@ The agent only relays; it never answers the speakers. Speech-to-text and text-to
 
 ## Settings (IDEA-043)
 
-Declared in `agents/translator/settings.json`. The chat app renders the controls, validates values and sends them before the user's text as `<agent_settings>{"mode":"conversation","target_language":"fr"}</agent_settings>`. A message can override the defaults.
+Declared in `agents/translator/settings.json`. The chat app renders the controls, validates values and sends them before the user's text as `<agent_settings>{"mode":"conversation","target_language":"fr"}</agent_settings>`. A message can override the defaults. Registration publishes the manifest in the agent version metadata (`settings.count`, `settings.0..n`), so the chat app can read it from Foundry.
 
 | Key | Type | Default | Purpose |
 |---|---|---|---|
