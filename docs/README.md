@@ -11,6 +11,7 @@ Python hosted agents for Azure AI Foundry, built with Microsoft Agent Framework 
 | `agents/markdown` | None (text only) | Writes Markdown documents (IDEA-030) |
 | `agents/diagram-creator` | None (text only) | Creates and fixes Mermaid diagrams (IDEA-030); replies with ```` ```mermaid ```` blocks that need a renderer in the client |
 | `agents/image-creator` | `generate_image` (gpt-image-2) | Creates images from text via the platform image Foundry account; returns a blob SAS image link (`shared/images.py`) |
+| `agents/translator` | None (text only) | Universal translator: any language to any language, auto-detects the source, keeps formatting and tone; live conversation mode and settings/skills blocks. See [translator-agent](translator-agent.md) |
 | `agents/sharepoint` | `check_site_access`, `search_sharepoint` (Graph + SharePoint REST), code interpreter | Asks for a site URL, checks the user's access/permission level, rewrites the prompt into a keyword query, searches SharePoint (top 10 across site pages, Word, PowerPoint, PDF, Excel, text; Excel previews) and answers from the results (`shared/sharepoint.py`) |
 
 The orchestrator never invokes other agents itself: hosted agents cannot call each other. It replies with JSON plans

@@ -49,6 +49,10 @@ on:
         description: Deploy sharepoint
         type: boolean
         default: false
+      translator:
+        description: Deploy translator
+        type: boolean
+        default: false
 
 permissions:
   id-token: write
@@ -82,10 +86,11 @@ jobs:
           DIAGRAM_CREATOR: ${{ inputs.diagram-creator }}
           IMAGE_CREATOR: ${{ inputs.image-creator }}
           SHAREPOINT: ${{ inputs.sharepoint }}
+          TRANSLATOR: ${{ inputs.translator }}
         run: |
           picked=()
           if [ "$EVENT" != workflow_dispatch ] || [ "$ALL" = true ]; then
-            picked=(assistant analyst orchestrator agent-builder markdown diagram-creator image-creator sharepoint)
+            picked=(assistant analyst orchestrator agent-builder markdown diagram-creator image-creator sharepoint translator)
           else
             [ "$ASSISTANT" = true ] && picked+=(assistant)
             [ "$ANALYST" = true ] && picked+=(analyst)
@@ -95,6 +100,7 @@ jobs:
             [ "$DIAGRAM_CREATOR" = true ] && picked+=(diagram-creator)
             [ "$IMAGE_CREATOR" = true ] && picked+=(image-creator)
             [ "$SHAREPOINT" = true ] && picked+=(sharepoint)
+            [ "$TRANSLATOR" = true ] && picked+=(translator)
           fi
           if [ ${#picked[@]} -eq 0 ]; then echo "No agents selected"; exit 1; fi
           echo "agents=$(printf '%s\n' "${picked[@]}" | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"

@@ -24,6 +24,8 @@ How `../PIAIAgentsChatApp` finds and calls these agents. Follow this whenever an
 13. **Markdown and diagram agents:** `markdown-agent` and `diagram-creator-agent` have no tools and return text. Register each in the Cosmos `agents` container with that exact name. Diagrams are ```` ```mermaid ```` fenced blocks; the chat app must render them (e.g. the `mermaid` npm package) or they show as source. It currently has no Mermaid support.
 14. **Image creator:** `image-creator-agent` returns a markdown image (`![image.png](https://...blob...?sas)`); the chat app renders it like analyst charts. Register it with that exact name. Needs `IMAGE_PROJECT_ENDPOINT` and role grants (see [infrastructure](infrastructure.md)).
 15. **SharePoint:** `sharepoint-agent` needs the user's delegated Graph (and optionally SharePoint) tokens sent in a `<sharepoint_auth>` block (see [README](README.md)). Register it with that exact name. It has no storage or extra Azure resources.
+16. **Translator:** `translator-agent` has no tools and returns translated text only. Register it with that exact name.
+17. **Agent settings and skills (IDEA-043):** an agent may ship `agents/<name>/settings.json` (manifest: `key`, `label`, `type` select/text/toggle, `options`, `default`, `required`). The chat app reads it, renders the controls, validates values server-side and prepends them to the message as `<agent_settings>{"key":"value"}</agent_settings>`. Approved skills enabled on the agent are prepended as `<skills>...</skills>`. Agents without a manifest are unchanged. `translator-agent` declares `source_language` (with `auto`), `target_language`, `tone`, `mode` (`translate` or `conversation`) and `conversation_languages`; see `agents/translator/settings.json`. In `conversation` mode the chat app sends each transcribed utterance (with an optional `Speaker N:` label) and the agent replies `Detected: <language>` plus one translated line per other participant language, as plain speakable text. Capturing the voice (speech-to-text) and reading the reply aloud (text-to-speech) are chat-app work, see IDEA-041; the agent only handles text. The block names and manifest shape are this repo's proposal; keep them in sync with the chat app.
 
 ## Smoke test
     python - <<'PY'
@@ -47,3 +49,4 @@ The chat app's `Agent` type has no icon field yet (it shows 🤖 for every agent
 | `diagram-creator-agent` | 🔀 |
 | `image-creator-agent` | 🎨 |
 | `sharepoint-agent` | 🗂️ |
+| `translator-agent` | 🌐 |

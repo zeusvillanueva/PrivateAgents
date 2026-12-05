@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "settings": [
+    {
+      "key": "mode",
+      "label": "Mode",
+      "type": "select",
+      "default": "translate",
+      "required": true,
+      "options": [
+        {
+          "value": "translate",
+          "label": "Translate text"
+        },
+        {
+          "value": "conversation",
+          "label": "Live conversation (2+ people)"
+        }
+      ]
+    },
+    {
+      "key": "source_language",
+      "label": "Translate from",
+      "type": "select",
+      "default": "auto",
+      "required": true,
+      "options": [
+        {
+          "value": "auto",
+          "label": "Auto-detect"
+        },
+        {
+          "value": "en",
+          "label": "English"
+        },
+        {
+          "value": "es",
+          "label": "Spanish"
+        },
+        {
+          "value": "fr",
+          "label": "French"
+        },
+        {
+          "value": "de",
+          "label": "German"
+        },
+        {
+          "value": "it",
+          "label": "Italian"
+        },
+        {
+          "value": "pt",
+          "label": "Portuguese"
+        },
+        {
+          "value": "zh",
+          "label": "Chinese"
+        },
+        {
+          "value": "ja",
+          "label": "Japanese"
+        },
+        {
+          "value": "ko",
+          "label": "Korean"
+        },
+        {
+          "value": "ar",
+          "label": "Arabic"
+        },
+        {
+          "value": "hi",
+          "label": "Hindi"
+        },
+        {
+          "value": "fil",
+          "label": "Filipino"
+        },
+        {
+          "value": "id",
+          "label": "Indonesian"
+        },
+        {
+          "value": "vi",
+          "label": "Vietnamese"
+        }
+      ]
+    },
+    {
+      "key": "target_language",
+      "label": "Translate to",
+      "type": "select",
+      "default": "en",
+      "required": true,
+      "options": [
+        {
+          "value": "en",
+          "label": "English"
+        },
+        {
+          "value": "es",
+          "label": "Spanish"
+        },
+        {
+          "value": "fr",
+          "label": "French"
+        },
+        {
+          "value": "de",
+          "label": "German"
+        },
+        {
+          "value": "it",
+          "label": "Italian"
+        },
+        {
+          "value": "pt",
+          "label": "Portuguese"
+        },
+        {
+          "value": "zh",
+          "label": "Chinese"
+        },
+        {
+          "value": "ja",
+          "label": "Japanese"
+        },
+        {
+          "value": "ko",
+          "label": "Korean"
+        },
+        {
+          "value": "ar",
+          "label": "Arabic"
+        },
+        {
+          "value": "hi",
+          "label": "Hindi"
+        },
+        {
+          "value": "fil",
+          "label": "Filipino"
+        },
+        {
+          "value": "id",
+          "label": "Indonesian"
+        },
+        {
+          "value": "vi",
+          "label": "Vietnamese"
+        }
+      ]
+    },
+    {
+      "key": "tone",
+      "label": "Tone",
+      "type": "select",
+      "default": "match",
+      "required": false,
+      "options": [
+        {
+          "value": "match",
+          "label": "Match the source"
+        },
+        {
+          "value": "formal",
+          "label": "Formal"
+        },
+        {
+          "value": "casual",
+          "label": "Casual"
+        }
+      ]
+    },
+    {
+      "key": "conversation_languages",
+      "label": "Conversation languages",
+      "type": "multiselect",
+      "default": [
+        "en"
+      ],
+      "required": false,
+      "options": [
+        {
+          "value": "en",
+          "label": "English"
+        },
+        {
+          "value": "es",
+          "label": "Spanish"
+        },
+        {
+          "value": "fr",
+          "label": "French"
+        },
+        {
+          "value": "de",
+          "label": "German"
+        },
+        {
+          "value": "it",
+          "label": "Italian"
+        },
+        {
+          "value": "pt",
+          "label": "Portuguese"
+        },
+        {
+          "value": "zh",
+          "label": "Chinese"
+        },
+        {
+          "value": "ja",
+          "label": "Japanese"
+        },
+        {
+          "value": "ko",
+          "label": "Korean"
+        },
+        {
+          "value": "ar",
+          "label": "Arabic"
+        },
+        {
+          "value": "hi",
+          "label": "Hindi"
+        },
+        {
+          "value": "fil",
+          "label": "Filipino"
+        },
+        {
+          "value": "id",
+          "label": "Indonesian"
+        },
+        {
+          "value": "vi",
+          "label": "Vietnamese"
+        }
+      ]
+    }
+  ]
+}

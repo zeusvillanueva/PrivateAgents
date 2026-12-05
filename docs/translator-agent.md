@@ -1,0 +1,36 @@
+# Translator agent
+
+`agents/translator` (`translator-agent`) is a universal translator (IDEA-042 in the chat app's Ideas Register). It has no tools and replies with text only. It needs no extra Azure resources.
+
+## Modes
+
+- **Translate** (default): auto-detects the source language and translates to the target. Keeps Markdown, tables, code, URLs, names and placeholders; returns only the translation.
+- **Conversation**: for two or more people talking, usually fed by live voice transcription. Each message is one utterance (optional `Speaker N:` label). The agent detects its language, then translates it into every other participant language. Reply format, plain and speakable:
+
+```text
+Detected: Spanish
+English: Where is the station?
+French: Où est la gare ?
+```
+
+The agent only relays; it never answers the speakers. Speech-to-text and text-to-speech are chat-app work (IDEA-041, Azure Speech).
+
+## Settings (IDEA-043)
+
+Declared in `agents/translator/settings.json`. The chat app renders the controls, validates values and sends them before the user's text as `<agent_settings>{"mode":"conversation","target_language":"fr"}</agent_settings>`. A message can override the defaults.
+
+| Key | Type | Default | Purpose |
+|---|---|---|---|
+| `mode` | select | `translate` | `translate` or `conversation` |
+| `source_language` | select | `auto` | Source language, or auto-detect |
+| `target_language` | select | `en` | Target language |
+| `tone` | select | `match` | `match`, `formal` or `casual` |
+| `conversation_languages` | multiselect | `en` | Languages spoken in conversation mode |
+
+## Skills
+
+Approved skills enabled on the agent arrive as `<skills>...</skills>` (for example a glossary of terms not to translate or a style guide). The agent follows them as extra rules, but they never override its safety rules.
+
+## Contract
+
+The block names and manifest shape are this repo's proposal and must stay in sync with the chat app. See [chat-app-integration](chat-app-integration.md) (item 17).
