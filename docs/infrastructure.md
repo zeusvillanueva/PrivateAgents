@@ -31,6 +31,15 @@ App-specific, not in the platform: agent code, Dockerfiles, `build-agents.yml` w
    (`scripts/register_agents.py`; the CI identity needs `Foundry User` on the project).
    Agent names (`assistant-agent`, `analyst-agent`) must match what the chat app calls.
 
+## Deploying agents
+
+Deploy only the agent being developed, not all agents every time.
+
+- Run the `build-agents` workflow manually (`workflow_dispatch`), set **all** to `false` (it defaults to `true`) and tick only the agent you changed.
+- Or register one agent locally: `python scripts/register_agents.py <name>` (for example `translator`).
+- A push to `main` that touches `agents/**`, `shared/**` or `requirements.txt` builds and registers **every** agent. Avoid using merges to deploy; deploy the single agent through `workflow_dispatch` instead.
+- Deploy several agents only when the user asks or when a change in `shared/` affects them.
+
 ## Image generation (image-creator)
 `image-creator-agent` calls the platform's `gpt-image-2` deployment on the separate image Foundry account
 (`aif-img-aiplat-poc-uhh3uk`, East US 2; platform param `deployFoundryImages`). Its instance identity needs `Foundry User`

@@ -19,7 +19,7 @@ Hosted Foundry agents (Microsoft Agent Framework, Python) for Teams/Copilot, loa
 ## Conventions
 - New agent: `agents/<name>/{main.py,Dockerfile,requirements.txt}`, add to the workflow matrix (`select` job in `build-agents.yml`, plus a `workflow_dispatch` checkbox input), `AGENTS` in `scripts/register_agents.py` (with a description) and docs, then follow the chat app checklist.
 - Run `PYTHONPATH=. pytest tests` before committing.
-- **Deploy only the agent being developed** (use the `build-agents` `workflow_dispatch` with just that agent ticked, and `scripts/register_agents.py <name>`), unless the user specifies otherwise. Don't redeploy all agents.
+- **Deploy only the agent being developed** (use the `build-agents` `workflow_dispatch` with just that agent ticked, and `scripts/register_agents.py <name>`), unless the user specifies otherwise. Don't redeploy all agents: set `all` to false and tick only the agent in `workflow_dispatch` (its default is `all: true`), and avoid merging to `main` just to deploy since a push deploys every agent. See [docs/infrastructure.md](docs/infrastructure.md#deploying-agents).
 - Update docs when agents, env vars or platform dependencies change.
 
 ## Related repos
