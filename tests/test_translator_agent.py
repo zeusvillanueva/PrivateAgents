@@ -26,3 +26,18 @@ def test_translator_settings_manifest():
         defaults = s["default"] if isinstance(s["default"], list) else [s["default"]]
         assert s["type"] in ("select", "multiselect")
         assert set(defaults) <= values
+
+
+def test_settings_published_as_metadata():
+    import json
+
+    from shared.agent_settings import settings_metadata
+
+    root = pathlib.Path(__file__).resolve().parents[1]
+
+    meta = settings_metadata("translator")
+    count = int(meta["settings.count"])
+    assert all(len(v) <= 512 for v in meta.values()) and len(meta) <= 16
+    manifest = json.loads("".join(meta[f"settings.{i}"] for i in range(count)))
+    assert manifest == json.loads((root / "agents" / "translator" / "settings.json").read_text(encoding="utf-8"))
+    assert settings_metadata("markdown") == {}

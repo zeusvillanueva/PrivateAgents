@@ -6,6 +6,7 @@ IMAGE_PROJECT_ENDPOINT + IMAGE_MODEL_DEPLOYMENT_NAME (optional; image-creator, f
 Usage: python scripts/register_agents.py [assistant analyst orchestrator agent-builder markdown diagram-creator image-creator sharepoint translator]
 """
 import os
+import pathlib
 import sys
 
 from azure.ai.projects import AIProjectClient
@@ -15,6 +16,9 @@ from azure.ai.projects.models import (
     ProtocolVersionRecord,
 )
 from azure.identity import DefaultAzureCredential
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from shared.agent_settings import settings_metadata  # noqa: E402
 
 DESCRIPTIONS = {
     "assistant": "Answers questions using uploaded documents (file search), or general knowledge when none are provided.",
@@ -49,6 +53,7 @@ def main(names: list[str]) -> None:
         version = client.agents.create_version(
             agent_name,
             description=DESCRIPTIONS[name],
+            metadata=settings_metadata(name) or None,
             definition=HostedAgentDefinition(
                 cpu="1",
                 memory="2Gi",
