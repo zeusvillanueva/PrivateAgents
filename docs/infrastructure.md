@@ -26,7 +26,7 @@ App-specific, not in the platform: agent code, Dockerfiles, `build-agents.yml` w
    `AZURE_AI_MODEL_DEPLOYMENT_NAME`, `STORAGE_ACCOUNT_URL`, `IMAGE_PROJECT_ENDPOINT`, `IMAGE_MODEL_DEPLOYMENT_NAME`
    (platform outputs `foundryProjectEndpoint`, `foundryImagesProjectEndpoint` / `foundryDeployments`; image model is `gpt-image-2`).
    (The workflow has an `environment` selector: `development` or `production`; a `production` environment needs its own federated credential and secrets/variables.)
-4. Push to `main`: the workflow tests and builds `assistant-agent` / `analyst-agent` / `orchestrator-agent` / `agent-builder-agent` / `markdown-agent` / `diagram-creator-agent` / `image-creator-agent` / `sharepoint-agent` into the ACR.
+4. Push to `main`: the workflow tests and builds `assistant-agent` / `analyst-agent` / `orchestrator-agent` / `agent-builder-agent` / `markdown-agent` / `diagram-creator-agent` / `image-creator-agent` / `sharepoint-agent` / `translator-agent` into the ACR.
 5. The `register` job then creates a hosted agent version per image in the Foundry project
    (`scripts/register_agents.py`; the CI identity needs `Foundry User` on the project).
    Agent names (`assistant-agent`, `analyst-agent`) must match what the chat app calls.

@@ -23,4 +23,4 @@ Hosted Foundry agents (Microsoft Agent Framework, Python) for Teams/Copilot, loa
 
 ## Related repos
 - `../AIAgentsPlatformInfra` – shared infra (change roles/resources there).
-- `../PIAIAgentsChatApp` – consumer chat app.
+- `../PIAIAgentsChatApp` – consumer chat app. Its Ideas Register (`docs/11. Ideas Register.md`, entries `IDEA-nnn`) holds the product ideas and designs that new agents here implement (e.g. IDEA-030 markdown, IDEA-042 translator, IDEA-043 agent settings and skills). Check it before building an agent. Some ideas live only on unmerged branches there.
