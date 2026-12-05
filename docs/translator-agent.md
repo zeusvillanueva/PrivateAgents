@@ -5,13 +5,7 @@
 ## Modes
 
 - **Translate** (default): auto-detects the source language and translates to the target. Keeps Markdown, tables, code, URLs, names and placeholders; returns only the translation.
-- **Conversation**: for two or more people talking, usually fed by live voice transcription. Each message is one utterance (optional `Speaker N:` label). The agent detects its language, then translates it into every other participant language. Reply format, plain and speakable:
-
-```text
-Detected: Spanish
-English: Where is the station?
-French: Où est la gare ?
-```
+- **Conversation**: for two or more people talking, usually fed by live voice transcription. Each message is one utterance (optional `Speaker N:` label). The agent silently detects its language, then translates it into every other participant language. The reply is only the translated text, plain and speakable: it never states the detected language or labels the target. With several targets, one translation per line in the order of `conversation_languages`.
 
 The agent only relays; it never answers the speakers. Speech-to-text and text-to-speech are chat-app work (IDEA-041, Azure Speech).
 
