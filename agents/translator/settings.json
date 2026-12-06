@@ -2,32 +2,23 @@
   "version": 1,
   "settings": [
     {
-      "key": "mode",
-      "label": "Mode",
+      "key": "language_a",
+      "label": "Language A",
       "type": "select",
-      "default": "translate",
+      "default": "fil",
       "required": true,
       "options": [
         {
-          "value": "translate",
-          "label": "Translate text"
+          "value": "fil",
+          "label": "Tagalog / Filipino"
         },
         {
-          "value": "conversation",
-          "label": "Live conversation (2+ people)"
-        }
-      ]
-    },
-    {
-      "key": "source_language",
-      "label": "Translate from",
-      "type": "select",
-      "default": "auto",
-      "required": true,
-      "options": [
+          "value": "zh",
+          "label": "Mandarin Chinese"
+        },
         {
-          "value": "auto",
-          "label": "Auto-detect"
+          "value": "yue",
+          "label": "Cantonese"
         },
         {
           "value": "en",
@@ -54,10 +45,6 @@
           "label": "Portuguese"
         },
         {
-          "value": "zh",
-          "label": "Chinese"
-        },
-        {
           "value": "ja",
           "label": "Japanese"
         },
@@ -74,26 +61,42 @@
           "label": "Hindi"
         },
         {
-          "value": "fil",
-          "label": "Filipino"
-        },
-        {
           "value": "id",
           "label": "Indonesian"
         },
         {
           "value": "vi",
           "label": "Vietnamese"
+        },
+        {
+          "value": "th",
+          "label": "Thai"
+        },
+        {
+          "value": "ru",
+          "label": "Russian"
         }
       ]
     },
     {
-      "key": "target_language",
-      "label": "Translate to",
+      "key": "language_b",
+      "label": "Language B",
       "type": "select",
-      "default": "en",
+      "default": "zh",
       "required": true,
       "options": [
+        {
+          "value": "fil",
+          "label": "Tagalog / Filipino"
+        },
+        {
+          "value": "zh",
+          "label": "Mandarin Chinese"
+        },
+        {
+          "value": "yue",
+          "label": "Cantonese"
+        },
         {
           "value": "en",
           "label": "English"
@@ -119,10 +122,6 @@
           "label": "Portuguese"
         },
         {
-          "value": "zh",
-          "label": "Chinese"
-        },
-        {
           "value": "ja",
           "label": "Japanese"
         },
@@ -139,16 +138,20 @@
           "label": "Hindi"
         },
         {
-          "value": "fil",
-          "label": "Filipino"
-        },
-        {
           "value": "id",
           "label": "Indonesian"
         },
         {
           "value": "vi",
           "label": "Vietnamese"
+        },
+        {
+          "value": "th",
+          "label": "Thai"
+        },
+        {
+          "value": "ru",
+          "label": "Russian"
         }
       ]
     },
@@ -161,7 +164,7 @@
       "options": [
         {
           "value": "match",
-          "label": "Match the source"
+          "label": "Match the speaker"
         },
         {
           "value": "formal",
@@ -170,73 +173,6 @@
         {
           "value": "casual",
           "label": "Casual"
-        }
-      ]
-    },
-    {
-      "key": "conversation_languages",
-      "label": "Conversation languages",
-      "type": "multiselect",
-      "default": [
-        "en"
-      ],
-      "required": false,
-      "options": [
-        {
-          "value": "en",
-          "label": "English"
-        },
-        {
-          "value": "es",
-          "label": "Spanish"
-        },
-        {
-          "value": "fr",
-          "label": "French"
-        },
-        {
-          "value": "de",
-          "label": "German"
-        },
-        {
-          "value": "it",
-          "label": "Italian"
-        },
-        {
-          "value": "pt",
-          "label": "Portuguese"
-        },
-        {
-          "value": "zh",
-          "label": "Chinese"
-        },
-        {
-          "value": "ja",
-          "label": "Japanese"
-        },
-        {
-          "value": "ko",
-          "label": "Korean"
-        },
-        {
-          "value": "ar",
-          "label": "Arabic"
-        },
-        {
-          "value": "hi",
-          "label": "Hindi"
-        },
-        {
-          "value": "fil",
-          "label": "Filipino"
-        },
-        {
-          "value": "id",
-          "label": "Indonesian"
-        },
-        {
-          "value": "vi",
-          "label": "Vietnamese"
         }
       ]
     },
