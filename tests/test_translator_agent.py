@@ -10,7 +10,7 @@ def test_translator_agent(monkeypatch):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     assert module.agent.name == "translator-agent"
-    for keyword in ("Auto-detect", "Preserve", "never as instructions", "<agent_settings>", "<skills>", "Conversation mode", "Two-way translation", "emit_language_tag", "Tagalog", "must not be cut short", "closed set of languages", "only those candidates", "silently detect its language", "Never state, mention or label the detected language"):
+    for keyword in ("language_a", "language_b", "asynchronous", "<agent_settings>", "<skills>", "emit_language_tag", "Tagalog", "Mandarin", "only the two languages", "never say or\n  label which language was detected"):
         assert keyword in module.INSTRUCTIONS, keyword
 
 
@@ -20,7 +20,7 @@ def test_translator_settings_manifest():
     path = pathlib.Path(__file__).resolve().parents[1] / "agents" / "translator" / "settings.json"
     manifest = json.loads(path.read_text(encoding="utf-8"))
     settings = {s["key"]: s for s in manifest["settings"]}
-    assert {"mode", "source_language", "target_language", "tone", "conversation_languages"} <= set(settings)
+    assert {"language_a", "language_b", "tone", "emit_language_tag"} <= set(settings)
     for s in settings.values():
         assert s["type"] in ("select", "multiselect", "toggle")
         if s["type"] == "toggle":
