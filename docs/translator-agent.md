@@ -33,6 +33,12 @@ Declared in `agents/translator/settings.json`. The chat app renders the controls
 
 The translator should not be interrupted while it speaks, so each translation finishes before the next turn. This is a chat-app setting, not something the agent controls: an admin turns on **Disable voice interruption** in the agent's settings for `translator-agent` in the Agent Builder (it overrides the app-wide **Voice interrupt** setting, so saying the wake name won't cut it off). The agent side is prepared for it: in conversation mode it always returns the complete translation of the whole utterance in one reply and never stops early or asks questions.
 
+## Voice read-back and accent
+
+The accent and intonation of the spoken reply are decided by the chat app's text-to-speech, not by the agent. Today the app reads every reply with an English voice (`en-US-AvaMultilingualNeural`) and recognises speech as `en-US`, so Tagalog is both heard and spoken with an English accent. The chat app should choose the voice from the language of the reply (for example `fil-PH-BlessicaNeural` or `fil-PH-AngeloNeural` for Tagalog, with `fil-PH` as the SSML `xml:lang`) and, for the microphone, use Azure Speech automatic language detection over the configured pair (`en-US` and `fil-PH`).
+
+To tell the app which language to use, the agent supports an optional `emit_language_tag` toggle (default off). When on, each translated line starts with `<lang>fil-PH</lang>` (BCP-47 locale), which the chat app must strip before display and use to select the voice. Keep it off until the chat app supports it, otherwise the tag would be shown and read aloud.
+
 ## Skills
 
 Approved skills enabled on the agent arrive as `<skills>...</skills>` (for example a glossary of terms not to translate or a style guide). The agent follows them as extra rules, but they never override its safety rules.
