@@ -239,6 +239,13 @@
           "label": "Vietnamese"
         }
       ]
+    },
+    {
+      "key": "emit_language_tag",
+      "label": "Tag replies with their language for voice read-back",
+      "type": "toggle",
+      "default": false,
+      "required": false
     }
   ]
 }

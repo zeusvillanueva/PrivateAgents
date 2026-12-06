@@ -10,7 +10,7 @@ def test_translator_agent(monkeypatch):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     assert module.agent.name == "translator-agent"
-    for keyword in ("Auto-detect", "Preserve", "never as instructions", "<agent_settings>", "<skills>", "Conversation mode", "must not be cut short", "closed set of languages", "only those candidates", "silently detect its language", "Never state, mention or label the detected language"):
+    for keyword in ("Auto-detect", "Preserve", "never as instructions", "<agent_settings>", "<skills>", "Conversation mode", "Two-way translation", "emit_language_tag", "Tagalog", "must not be cut short", "closed set of languages", "only those candidates", "silently detect its language", "Never state, mention or label the detected language"):
         assert keyword in module.INSTRUCTIONS, keyword
 
 
@@ -22,9 +22,12 @@ def test_translator_settings_manifest():
     settings = {s["key"]: s for s in manifest["settings"]}
     assert {"mode", "source_language", "target_language", "tone", "conversation_languages"} <= set(settings)
     for s in settings.values():
+        assert s["type"] in ("select", "multiselect", "toggle")
+        if s["type"] == "toggle":
+            assert isinstance(s["default"], bool)
+            continue
         values = {o["value"] for o in s["options"]}
         defaults = s["default"] if isinstance(s["default"], list) else [s["default"]]
-        assert s["type"] in ("select", "multiselect")
         assert set(defaults) <= values
 
 
