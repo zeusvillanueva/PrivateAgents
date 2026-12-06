@@ -10,93 +10,94 @@
       "options": [
         {
           "value": "fil",
-          "label": "Tagalog / Filipino"
+          "label": "Tagalog / Filipino (fil-PH)"
         },
         {
           "value": "zh",
-          "label": "Mandarin Chinese"
+          "label": "Mandarin Chinese (zh-CN)"
         },
         {
           "value": "yue",
-          "label": "Cantonese"
+          "label": "Cantonese (zh-HK)"
         },
         {
           "value": "en",
-          "label": "English (US)"
+          "label": "English, US (en-US)"
         },
         {
           "value": "en-GB",
-          "label": "English (UK)"
+          "label": "English, UK (en-GB)"
         },
         {
           "value": "en-AU",
-          "label": "English (Australia)"
+          "label": "English, Australia (en-AU)"
         },
         {
           "value": "es",
-          "label": "Spanish (Spain)"
+          "label": "Spanish, Spain (es-ES)"
         },
         {
           "value": "es-MX",
-          "label": "Spanish (Mexico)"
+          "label": "Spanish, Mexico (es-MX)"
         },
         {
           "value": "fr",
-          "label": "French"
+          "label": "French (fr-FR)"
         },
         {
           "value": "de",
-          "label": "German"
+          "label": "German (de-DE)"
         },
         {
           "value": "it",
-          "label": "Italian"
+          "label": "Italian (it-IT)"
         },
         {
           "value": "pt",
-          "label": "Portuguese (Brazil)"
+          "label": "Portuguese, Brazil (pt-BR)"
         },
         {
           "value": "ja",
-          "label": "Japanese"
+          "label": "Japanese (ja-JP)"
         },
         {
           "value": "ko",
-          "label": "Korean"
+          "label": "Korean (ko-KR)"
         },
         {
           "value": "ar",
-          "label": "Arabic"
+          "label": "Arabic (ar-SA)"
         },
         {
           "value": "hi",
-          "label": "Hindi"
+          "label": "Hindi (hi-IN)"
         },
         {
           "value": "id",
-          "label": "Indonesian"
+          "label": "Indonesian (id-ID)"
         },
         {
           "value": "vi",
-          "label": "Vietnamese"
+          "label": "Vietnamese (vi-VN)"
         },
         {
           "value": "th",
-          "label": "Thai"
+          "label": "Thai (th-TH)"
         },
         {
           "value": "ru",
-          "label": "Russian"
+          "label": "Russian (ru-RU)"
         },
         {
           "value": "nl",
-          "label": "Dutch"
+          "label": "Dutch (nl-NL)"
         },
         {
           "value": "el",
-          "label": "Greek"
+          "label": "Greek (el-GR)"
         }
-      ]
+      ],
+      "description": "One of the two languages being translated between. Either person can speak first; each message is detected and translated into the other language. The code in brackets is the locale used for speech. Greek (el-GR) has no voice in the chat app yet."
     },
     {
       "key": "language_b",
@@ -107,93 +108,94 @@
       "options": [
         {
           "value": "fil",
-          "label": "Tagalog / Filipino"
+          "label": "Tagalog / Filipino (fil-PH)"
         },
         {
           "value": "zh",
-          "label": "Mandarin Chinese"
+          "label": "Mandarin Chinese (zh-CN)"
         },
         {
           "value": "yue",
-          "label": "Cantonese"
+          "label": "Cantonese (zh-HK)"
         },
         {
           "value": "en",
-          "label": "English (US)"
+          "label": "English, US (en-US)"
         },
         {
           "value": "en-GB",
-          "label": "English (UK)"
+          "label": "English, UK (en-GB)"
         },
         {
           "value": "en-AU",
-          "label": "English (Australia)"
+          "label": "English, Australia (en-AU)"
         },
         {
           "value": "es",
-          "label": "Spanish (Spain)"
+          "label": "Spanish, Spain (es-ES)"
         },
         {
           "value": "es-MX",
-          "label": "Spanish (Mexico)"
+          "label": "Spanish, Mexico (es-MX)"
         },
         {
           "value": "fr",
-          "label": "French"
+          "label": "French (fr-FR)"
         },
         {
           "value": "de",
-          "label": "German"
+          "label": "German (de-DE)"
         },
         {
           "value": "it",
-          "label": "Italian"
+          "label": "Italian (it-IT)"
         },
         {
           "value": "pt",
-          "label": "Portuguese (Brazil)"
+          "label": "Portuguese, Brazil (pt-BR)"
         },
         {
           "value": "ja",
-          "label": "Japanese"
+          "label": "Japanese (ja-JP)"
         },
         {
           "value": "ko",
-          "label": "Korean"
+          "label": "Korean (ko-KR)"
         },
         {
           "value": "ar",
-          "label": "Arabic"
+          "label": "Arabic (ar-SA)"
         },
         {
           "value": "hi",
-          "label": "Hindi"
+          "label": "Hindi (hi-IN)"
         },
         {
           "value": "id",
-          "label": "Indonesian"
+          "label": "Indonesian (id-ID)"
         },
         {
           "value": "vi",
-          "label": "Vietnamese"
+          "label": "Vietnamese (vi-VN)"
         },
         {
           "value": "th",
-          "label": "Thai"
+          "label": "Thai (th-TH)"
         },
         {
           "value": "ru",
-          "label": "Russian"
+          "label": "Russian (ru-RU)"
         },
         {
           "value": "nl",
-          "label": "Dutch"
+          "label": "Dutch (nl-NL)"
         },
         {
           "value": "el",
-          "label": "Greek"
+          "label": "Greek (el-GR)"
         }
-      ]
+      ],
+      "description": "One of the two languages being translated between. Either person can speak first; each message is detected and translated into the other language. The code in brackets is the locale used for speech. Greek (el-GR) has no voice in the chat app yet."
     },
     {
       "key": "tone",
