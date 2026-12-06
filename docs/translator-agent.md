@@ -9,6 +9,10 @@
 
 The agent only relays; it never answers the speakers. Speech-to-text and text-to-speech are chat-app work (IDEA-041, Azure Speech).
 
+## Two-way translation (travel)
+
+Built for trips such as a visit to the Philippines: configure two languages (for example English and Tagalog/Filipino) in the agent's settings or special instructions. Either person can speak first and can switch at any time. The agent decides the language of every message independently and translates it into the other language of the pair, with extra cues for Tagalog (`po`, `opo`, `ang`, `ng`, `mga`, Taglish). The chat app may send the configuration as `<agent_settings>` or `<settings>`; the agent reads both, plus the administrator's special instructions.
+
 ## Language identification
 
 When the settings or the special instructions name a fixed set of languages (for example English and Tagalog), the agent classifies each input among only those languages, on the grammar of the whole sentence rather than on names or loanwords. It translates to the other language of a pair, or to all the others when there are three or more. Short utterances use the previous turn and speaker label to decide, and it never picks a language outside the set. It does not report the identification.
