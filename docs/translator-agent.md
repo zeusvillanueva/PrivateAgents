@@ -25,6 +25,8 @@ Declared in `agents/translator/settings.json`. The chat app renders the controls
 
 Supported: Tagalog/Filipino, Mandarin, Cantonese, English (US, UK, Australia), Spanish (Spain, Mexico), French, German, Italian, Portuguese (Brazil), Japanese, Korean, Arabic, Hindi, Indonesian, Vietnamese, Thai, Russian, Dutch and Greek. Regional options use values `en-GB`, `en-AU` and `es-MX`. The chat app's voice list (`languages.ts`) has no Greek (`el-GR`) locale or voice yet, so Greek needs a chat app change for speech.
 
+In the settings each option shows its speech locale in brackets, for example Greek (el-GR), and the field description explains the pair; the chat app shows these labels and descriptions.
+
 To add a language, add an option to both selects in `settings.json`, then register again.
 
 ## Voice interruption

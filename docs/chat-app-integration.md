@@ -49,4 +49,4 @@ The chat app's `Agent` type has no icon field yet (it shows 🤖 for every agent
 | `diagram-creator-agent` | 🔀 |
 | `image-creator-agent` | 🎨 |
 | `sharepoint-agent` | 🗂️ |
-| `translator-agent` | 🌐 |
+| `translator-agent` | 🌐 (`agents/translator/icon.svg`) |
