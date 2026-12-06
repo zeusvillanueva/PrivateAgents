@@ -9,6 +9,10 @@
 
 The agent only relays; it never answers the speakers. Speech-to-text and text-to-speech are chat-app work (IDEA-041, Azure Speech).
 
+## Language identification
+
+When the settings or the special instructions name a fixed set of languages (for example English and Tagalog), the agent classifies each input among only those languages, on the grammar of the whole sentence rather than on names or loanwords. It translates to the other language of a pair, or to all the others when there are three or more. Short utterances use the previous turn and speaker label to decide, and it never picks a language outside the set. It does not report the identification.
+
 ## Settings (IDEA-043)
 
 Declared in `agents/translator/settings.json`. The chat app renders the controls, validates values and sends them before the user's text as `<agent_settings>{"mode":"conversation","target_language":"fr"}</agent_settings>`. A message can override the defaults. Registration publishes the manifest in the agent version metadata (`settings.count`, `settings.0..n`), so the chat app can read it from Foundry.
