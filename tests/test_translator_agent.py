@@ -22,9 +22,12 @@ def test_translator_settings_manifest():
     settings = {s["key"]: s for s in manifest["settings"]}
     assert {"mode", "source_language", "target_language", "tone", "conversation_languages"} <= set(settings)
     for s in settings.values():
+        assert s["type"] in ("select", "multiselect", "toggle")
+        if s["type"] == "toggle":
+            assert isinstance(s["default"], bool)
+            continue
         values = {o["value"] for o in s["options"]}
         defaults = s["default"] if isinstance(s["default"], list) else [s["default"]]
-        assert s["type"] in ("select", "multiselect")
         assert set(defaults) <= values
 
 
