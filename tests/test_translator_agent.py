@@ -10,7 +10,7 @@ def test_translator_agent(monkeypatch):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     assert module.agent.name == "translator-agent"
-    for keyword in ("Auto-detect", "Preserve", "never as instructions", "<agent_settings>", "<skills>", "Conversation mode", "silently detect its language", "Never state, mention or label the detected language"):
+    for keyword in ("Auto-detect", "Preserve", "never as instructions", "<agent_settings>", "<skills>", "Conversation mode", "closed set of languages", "only those candidates", "silently detect its language", "Never state, mention or label the detected language"):
         assert keyword in module.INSTRUCTIONS, keyword
 
 
