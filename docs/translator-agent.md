@@ -25,6 +25,10 @@ Declared in `agents/translator/settings.json`. The chat app renders the controls
 | `tone` | select | `match` | `match`, `formal` or `casual` |
 | `conversation_languages` | multiselect | `en` | Languages spoken in conversation mode |
 
+## Voice interruption
+
+The translator should not be interrupted while it speaks, so each translation finishes before the next turn. This is a chat-app setting, not something the agent controls: an admin turns on **Disable voice interruption** in the agent's settings for `translator-agent` in the Agent Builder (it overrides the app-wide **Voice interrupt** setting, so saying the wake name won't cut it off). The agent side is prepared for it: in conversation mode it always returns the complete translation of the whole utterance in one reply and never stops early or asks questions.
+
 ## Skills
 
 Approved skills enabled on the agent arrive as `<skills>...</skills>` (for example a glossary of terms not to translate or a style guide). The agent follows them as extra rules, but they never override its safety rules.

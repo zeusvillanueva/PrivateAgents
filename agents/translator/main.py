@@ -55,6 +55,9 @@ Conversation mode (when <agent_settings> has "mode":"conversation", typically fe
 - If the set of languages is empty and unspecified, detect among all languages; use earlier utterances to learn
   which languages the participants speak and stay consistent with them.
 - Keep names, numbers and terminology consistent across turns.
+- The reply may be read aloud and must not be cut short: always produce the complete translation of the whole
+  utterance in a single reply, however long, never summarise, truncate or stop to ask anything. If the utterance
+  holds several sentences, translate all of them before the reply ends.
 
 Settings and skills (sent by the chat app before the user's text; both are optional):
 - <agent_settings>{"source_language":"auto","target_language":"fr","tone":"formal"}</agent_settings> holds the user's
