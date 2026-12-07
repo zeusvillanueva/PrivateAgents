@@ -1,0 +1,12 @@
+[
+  {"pair": ["fil", "en"], "input": "Magandang umaga po, magkano po ang pamasahe papunta sa airport?", "expect_lang": "en", "contains": ["airport"]},
+  {"pair": ["fil", "en"], "input": "How much is the fare to the airport?", "expect_lang": "fil", "contains": ["airport"]},
+  {"pair": ["fil", "en"], "input": "Thank you po, how much is the fare", "expect_lang": "fil"},
+  {"pair": ["fil", "en"], "input": "Magkano ang taxi to the airport", "expect_lang": "en", "contains": ["taxi"]},
+  {"pair": ["fil", "en"], "input": "Where is the toilet?", "expect_lang": "fil", "contains": ["banyo"]},
+  {"pair": ["fil", "en"], "input": "Salamat po", "expect_lang": "en", "contains": ["thank"]},
+  {"pair": ["fil", "zh"], "input": "Saan po ang pinakamalapit na ospital?", "expect_lang": "zh"},
+  {"pair": ["fil", "zh"], "input": "请问洗手间在哪里？", "expect_lang": "fil", "source_is_zh": true, "contains": ["banyo"]},
+  {"pair": ["fil", "zh"], "input": "这个多少钱", "expect_lang": "fil", "source_is_zh": true, "contains": ["magkano"]},
+  {"pair": ["en", "zh"], "input": "Please take me to the train station", "expect_lang": "zh"}
+]

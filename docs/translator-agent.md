@@ -21,6 +21,7 @@ Declared in `agents/translator/settings.json`. The chat app renders the controls
 | `language_a` | select | `fil` | First language of the pair |
 | `language_b` | select | `zh` | Second language of the pair |
 | `tone` | select | `match` | `match`, `formal` or `casual` |
+| `pinyin` | toggle | off | Add pinyin after Mandarin translations |
 | `emit_language_tag` | toggle | off | Prefix each line with `<lang>…</lang>` for voice read-back |
 
 Supported: Tagalog/Filipino, Mandarin, Cantonese, English (US, UK, Australia), Spanish (Spain, Mexico), French, German, Italian, Portuguese (Brazil), Japanese, Korean, Arabic, Hindi, Indonesian, Vietnamese, Thai, Russian, Dutch and Greek. Regional options use values `en-GB`, `en-AU` and `es-MX`. The chat app's voice list (`languages.ts`) has no Greek (`el-GR`) locale or voice yet, so Greek needs a chat app change for speech.
@@ -46,3 +47,7 @@ Approved skills enabled on the agent arrive as `<skills>...</skills>` (for examp
 ## Contract
 
 The block names and manifest shape are this repo's proposal and must stay in sync with the chat app. See [chat-app-integration](chat-app-integration.md) (item 17).
+
+## Quality checks
+
+`tests/translator_cases.json` holds sample sentences (Tagalog/English, Tagalog/Mandarin, English/Mandarin, Taglish, short phrases). `python scripts/eval_translator.py` runs them against the model with the agent's instructions (needs `az login` and `AZURE_AI_PROJECT_ENDPOINT` and `AZURE_AI_MODEL_DEPLOYMENT_NAME`) and checks the direction, key words and that nothing about the detected language leaks. Run it after changing the instructions, and add real failures as new cases. Put glossaries (names, places, fixed terms) in the agent's skills.
