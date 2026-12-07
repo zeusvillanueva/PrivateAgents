@@ -224,6 +224,13 @@
       "type": "toggle",
       "default": false,
       "required": false
+    },
+    {
+      "key": "pinyin",
+      "label": "Add pinyin to Mandarin translations",
+      "type": "toggle",
+      "default": false,
+      "required": false
     }
   ]
 }
