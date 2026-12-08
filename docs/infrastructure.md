@@ -26,7 +26,7 @@ App-specific, not in the platform: agent code, Dockerfiles, `build-agents.yml` w
    `AZURE_AI_MODEL_DEPLOYMENT_NAME`, `STORAGE_ACCOUNT_URL`, `IMAGE_PROJECT_ENDPOINT`, `IMAGE_MODEL_DEPLOYMENT_NAME`
    (platform outputs `foundryProjectEndpoint`, `foundryImagesProjectEndpoint` / `foundryDeployments`; image model is `gpt-image-2`).
    (The workflow has an `environment` selector: `development` or `production`; a `production` environment needs its own federated credential and secrets/variables.)
-4. Push to `main`: the workflow tests and builds `assistant-agent` / `analyst-agent` / `orchestrator-agent` / `agent-builder-agent` / `markdown-agent` / `diagram-creator-agent` / `image-creator-agent` / `sharepoint-agent` / `translator-agent` into the ACR.
+4. Push to `main`: the workflow tests and builds `assistant-agent` / `analyst-agent` / `orchestrator-agent` / `agent-builder-agent` / `markdown-agent` / `diagram-creator-agent` / `image-creator-agent` / `sharepoint-agent` / `translator-agent` / `guide-agent` into the ACR.
 5. The `register` job then creates a hosted agent version per image in the Foundry project
    (`scripts/register_agents.py`; the CI identity needs `Foundry User` on the project).
    Agent names (`assistant-agent`, `analyst-agent`) must match what the chat app calls.
@@ -51,6 +51,15 @@ The analyst uploads generated files to the `agent-files` container of the platfo
 after 8 days). Each agent's instance identity needs `Storage Blob Data Contributor` on the container and
 `Storage Blob Delegator` on the account. Instance identities are per agent and appear after the first registration
 (`GET .../agents/<name>` -> `instance_identity.principal_id`); re-grant if an agent is deleted and recreated.
+
+## Azure Maps (guide-agent)
+**Platform change required in `../AIAgentsPlatformInfra`** (nothing is provisioned from this repo):
+- An Azure Maps account (`Microsoft.Maps/accounts`, Gen2, `disableLocalAuth: true`) with outputs `mapsAccountName` and
+  `mapsClientId` (the account's `properties.uniqueId`). Set `mapsClientId` as `AZURE_MAPS_CLIENT_ID` (CI environment variable
+  and `.env`).
+- Role `Azure Maps Search and Render Data Reader` on the account for the guide agent's instance identity (per agent; appears
+  after the first registration, like the storage roles above). The agent authenticates with `DefaultAzureCredential`
+  (scope `https://atlas.microsoft.com/.default`, header `x-ms-client-id`); no keys.
 
 ## SharePoint (sharepoint-agent)
 No Azure resources are created here. Access is delegated: the chat app's Entra app registration needs delegated

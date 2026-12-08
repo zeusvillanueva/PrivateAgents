@@ -12,6 +12,7 @@ Python hosted agents for Azure AI Foundry, built with Microsoft Agent Framework 
 | `agents/diagram-creator` | None (text only) | Creates and fixes Mermaid diagrams (IDEA-030); replies with ```` ```mermaid ```` blocks that need a renderer in the client |
 | `agents/image-creator` | `generate_image` (gpt-image-2) | Creates images from text via the platform image Foundry account; returns a blob SAS image link (`shared/images.py`) |
 | `agents/translator` | None (text only) | Universal translator: any language to any language, auto-detects the source, keeps formatting and tone; live conversation mode and settings/skills blocks. See [translator-agent](translator-agent.md) |
+| `agents/guide` | `search_places`, `where_am_i` (Azure Maps Search, Entra auth) | Local guide: finds the nearest restaurants and other places from the location the chat app shares (`shared/maps.py`) |
 | `agents/sharepoint` | `check_site_access`, `search_sharepoint` (Graph + SharePoint REST), code interpreter | Asks for a site URL, checks the user's access/permission level, rewrites the prompt into a keyword query, searches SharePoint (top 10 across site pages, Word, PowerPoint, PDF, Excel, text; Excel previews) and answers from the results (`shared/sharepoint.py`) |
 
 The orchestrator never invokes other agents itself: hosted agents cannot call each other. It replies with JSON plans
@@ -46,6 +47,15 @@ The agent acts as the signed-in user, so the chat app must obtain delegated toke
 `graph_token` (audience Graph; `Sites.Read.All`, `Files.Read.All`) is required; `sharepoint_token` (audience
 `https://<tenant>.sharepoint.com`, `AllSites.Read`) is optional and only used for the permission level. The block is stripped
 before the model sees it and tokens are never logged or returned. Requires an Entra app registration with these delegated scopes (platform/tenant admin consent).
+
+## Location contract (chat app -> guide-agent)
+With the user's consent the chat app prepends the position to each message:
+
+    <location>{"lat": -33.8688, "lon": 151.2093, "accuracy_m": 35}</location>
+
+`lat` (-90..90) and `lon` (-180..180) are required numbers; `accuracy_m` is optional. Invalid blocks are ignored. The block is
+stripped before the model sees it and coordinates are never logged. Without it the agent asks for an address or suburb.
+The chat app must not persist the block and must strip any user-typed `<location>` tags.
 
 ## Run locally
     python -m venv .venv && . .venv/bin/activate
