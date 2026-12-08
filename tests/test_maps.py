@@ -54,3 +54,17 @@ def test_search_uses_shared_location_and_clamps(monkeypatch):
     assert out["places"][0]["name"] == "Cafe"
     params = calls[0][1]
     assert (params["lat"], params["lon"], params["radius"], params["limit"]) == (10.0, 20.0, maps.MAX_RADIUS, maps.MAX_RESULTS)
+
+
+def test_middleware_sets_position_and_hint():
+    from types import SimpleNamespace
+
+    content = SimpleNamespace(text='<location>{"lat": 1, "lon": 2}</location>\nrestaurants near me')
+    context = SimpleNamespace(messages=[SimpleNamespace(role="user", contents=[content])])
+
+    async def call_next():
+        assert maps._location.get() == {"lat": 1.0, "lon": 2.0}
+
+    maps._location.set(None)
+    asyncio.run(maps.LocationMiddleware().process(context, call_next))
+    assert content.text == f"{maps.LOCATION_HINT}\nrestaurants near me"

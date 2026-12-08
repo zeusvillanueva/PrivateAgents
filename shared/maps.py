@@ -14,6 +14,7 @@ from __future__ import annotations
 import asyncio
 import contextvars
 import json
+import logging
 import math
 import os
 import re
@@ -29,6 +30,10 @@ SCOPE = "https://atlas.microsoft.com/.default"
 MAX_RADIUS = 50_000
 DEFAULT_RADIUS = 2_000
 MAX_RESULTS = 10
+
+logger = logging.getLogger(__name__)
+# Replaces the stripped block so the model knows a position is available to the tools.
+LOCATION_HINT = "[The user has shared their current location. Use search_places or where_am_i; do not ask for it.]"
 
 _LOCATION_BLOCK = re.compile(r"<location>(.*?)</location>\s*", re.DOTALL)
 _location: contextvars.ContextVar[dict[str, float] | None] = contextvars.ContextVar("guide_location", default=None)
@@ -72,7 +77,10 @@ class LocationMiddleware(AgentMiddleware):
                 if text and "<location>" in text:
                     content.text, found = parse_location(text)
                     position = found or position
+                    if found:
+                        content.text = f"{LOCATION_HINT}\n{content.text}"
             break
+        logger.info("guide location block %s", "found" if position else "missing")
         _location.set(position)
         await call_next()
 
