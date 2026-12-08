@@ -2,8 +2,9 @@
 
 Env: AZURE_AI_PROJECT_ENDPOINT, AZURE_AI_MODEL_DEPLOYMENT_NAME, ACR_LOGIN_SERVER, IMAGE_TAG (default latest),
 STORAGE_ACCOUNT_URL (optional; generated files are uploaded there and linked with SAS URLs),
+AZURE_MAPS_CLIENT_ID (optional; guide, platform output `mapsClientId`),
 IMAGE_PROJECT_ENDPOINT + IMAGE_MODEL_DEPLOYMENT_NAME (optional; image-creator, from platform output `foundryImagesProjectEndpoint`).
-Usage: python scripts/register_agents.py [assistant analyst orchestrator agent-builder markdown diagram-creator image-creator sharepoint translator]
+Usage: python scripts/register_agents.py [assistant analyst orchestrator agent-builder markdown diagram-creator image-creator sharepoint translator guide]
 """
 import os
 import pathlib
@@ -29,6 +30,7 @@ DESCRIPTIONS = {
     "diagram-creator": "Creates and fixes Mermaid diagrams (flowchart, sequence, class, ER, state, Gantt, mindmap).",
     "image-creator": "Creates images from text descriptions using the platform's gpt-image-2 deployment.",
     "sharepoint": "Searches a SharePoint site as the signed-in user (checks access and permission level) and answers from the top 10 results.",
+    "guide": "Local guide: finds nearby restaurants and other places using the location the user shares.",
     "translator": "Universal translator: translates text between any languages, auto-detects the source and preserves formatting and tone.",
 }
 AGENTS = list(DESCRIPTIONS)
@@ -43,7 +45,7 @@ def main(names: list[str]) -> None:
     env_vars = {"AZURE_AI_PROJECT_ENDPOINT": endpoint, "AZURE_AI_MODEL_DEPLOYMENT_NAME": model}
     if os.environ.get("STORAGE_ACCOUNT_URL"):
         env_vars["STORAGE_ACCOUNT_URL"] = os.environ["STORAGE_ACCOUNT_URL"]
-    for key in ("IMAGE_PROJECT_ENDPOINT", "IMAGE_MODEL_DEPLOYMENT_NAME"):
+    for key in ("IMAGE_PROJECT_ENDPOINT", "IMAGE_MODEL_DEPLOYMENT_NAME", "AZURE_MAPS_CLIENT_ID"):
         if os.environ.get(key):
             env_vars[key] = os.environ[key]
 
